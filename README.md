@@ -2,14 +2,17 @@
 
 *First-author research · CogSci 2025 · Hanyang University*
 
-Does a place stand out in memory because it is geographically remote or because it feels different from other places? [Moon et al. (2025)](#reference) examined both possibilities in younger and older adults.
+What makes a place memorable: its distance from other places or how different it feels? [Moon et al. (2025)](#reference) examined both questions in younger and older adults using five weeks of GPS tracking, memory tests, and location ratings.
 
-## Analysis
+## Code guide
 
-- [Location distinctiveness](distances.py) measures the average distance from each place to the other places a person visited. GPS coordinates capture physical separation. Differences in adjective ratings capture psychological separation.
-- [Memory accuracy](accuracy.R) estimates how the two distances interact within each age group using logistic mixed-effects models with participant-specific intercepts.
+- [GPS processing](src/preprocessing/gps) identifies repeated visits and measures geographic extent, distance, visit frequency, and dwell time.
+- [Memory and surveys](src/preprocessing/memory) aligns recall prompts with ratings of familiar places.
+- [Cognitive tasks](src/preprocessing/attention) scores attention and recognition tasks, computes sensitivity, and extracts principal components.
+- [Data integration](src/preprocessing/integration) assembles participant-level and trial-level tables.
+- [Analysis](src/analysis) includes [mixed-effects models](src/analysis/mixed_effects.R), linear regression, exploratory mediation, and clustering.
 
-**Data** · Five weeks of smartphone GPS records paired with memory tests and location ratings. Only analysis code is included.
+These selected research scripts retain the original analysis logic. Private inputs, individual exclusions, and notebook outputs are omitted.
 
 ## Reference
 
