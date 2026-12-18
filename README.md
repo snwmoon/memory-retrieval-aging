@@ -2,17 +2,16 @@
 
 *First-author research · CogSci 2025 · Hanyang University*
 
-What makes a place memorable: its distance from other places or how different it feels? [Moon et al. (2025)](#reference) examined both questions in younger and older adults using five weeks of GPS tracking, memory tests, and location ratings.
+What makes a place memorable: its geographic distance from other places or how different it feels? [Moon et al. (2025)](#reference) compared younger and older adults using five weeks of visit records collected through the [Flask experience sampling system](https://github.com/snwmoon/context-dependent-memory), alongside memory tests and location ratings.
 
-## Code guide
+## Analysis
 
-- [GPS processing](src/preprocessing/gps) identifies repeated visits and measures geographic extent, distance, visit frequency, and dwell time.
-- [Memory and surveys](src/preprocessing/memory) aligns recall prompts with ratings of familiar places.
-- [Cognitive tasks](src/preprocessing/attention) scores attention and recognition tasks, computes sensitivity, and extracts principal components.
+- [Spatial measures](src/preprocessing/spatial_measures) align places across weeks and quantify geographic extent, visit frequency, dwell time, and distances between places.
+- [Memory tasks and surveys](src/preprocessing/memory) connect recall trials with location ratings. [Cognitive tasks](src/preprocessing/attention) cover attention, recognition, and principal components.
 - [Data integration](src/preprocessing/integration) assembles participant-level and trial-level tables.
-- [Analysis](src/analysis) includes [mixed-effects models](src/analysis/mixed_effects.R), linear regression, exploratory mediation, and clustering.
+- [Mixed-effects models](src/analysis/mixed_effects.R) estimate how physical and psychological distance interact in predicting recall accuracy. [Additional analyses](src/analysis) include linear regression, mediation, and clustering.
 
-These selected research scripts retain the original analysis logic. Private inputs, individual exclusions, and notebook outputs are omitted.
+Participant records and notebook outputs are excluded.
 
 ## Reference
 
